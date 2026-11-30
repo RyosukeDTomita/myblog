@@ -2,7 +2,7 @@
   description = "haskell site";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/25.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/26.05";
     flake-utils.url = "github:numtide/flake-utils";
     treefmt-nix.url = "github:numtide/treefmt-nix";
   };
@@ -19,9 +19,9 @@
           inherit system;
         };
 
-        # デフォルトのパッケージセット(GHC 9.8.4)を使う。
+        # デフォルトのパッケージセット(GHC 9.10.3)を使う。
         # Hydraがビルド保証(キャッシュ)しているのはデフォルトセットだけなので、
-        # ghc9102などを明示指定するとhakyll/pandoc一式がCIで毎回フルコンパイルになる。
+        # ghc912などを明示指定するとhakyll/pandoc一式がCIで毎回フルコンパイルになる。
         hpkgs = pkgs.haskellPackages;
 
         # site.hsを変更していない限りHaskellの再コンパイルを避けるため、
