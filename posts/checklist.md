@@ -13,7 +13,7 @@ tags: daily
 
 ### ふりかえり系
 
-- [ ] Haskell記事を新たに書いていないか? -> [My Haskell Articlesを更新する](../haskell-articles/)
+- [ ] Haskell記事を新たに書いていないか? -> [My Haskell Articlesを更新する](../haskell-output/)
 - [ ] 高尾山に登っていないか?  -> [高尾山と人生を更新する](../takao/)
 - [ ] 旅行に行っていないか -> [行ったことある県などを更新する](../travel-japan/)
 - [ ] Claude Codeの`/super-insights`を実行する
@@ -21,7 +21,7 @@ tags: daily
 ### 思考の整理
 
 - [ ] ブラウザのタブの整理
-- [ ] 月始めのマインドマップを書く -> [月単位での目標の立て方](../monthly-goal/)
+- [ ] 月始めのマインドマップを書く -> [月単位での目標の立て方](../monthly_goal/)
 - [ ] 現在のテーマのマインドマップを見直しする -> [現在の主要テーマ](../my_interests/)
 - [ ] やりたいことリストの更新
 - [ ] Amazonの欲しい物リストの棚おろし

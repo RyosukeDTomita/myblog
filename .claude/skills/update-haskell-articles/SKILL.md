@@ -1,8 +1,8 @@
 ______________________________________________________________________
 
-## name: update-haskell-articles description: qiita-article-archiveからHaskellタグ記事を収集し、Qiita APIで初回投稿日を取得して myblog/posts/2026-05-15-haskell-articles.md を最新状態に更新する disable-model-invocation: true allowed-tools: Bash Read Edit Write
+## name: update-haskell-articles description: qiita-article-archiveからHaskellタグ記事を収集し、Qiita APIで初回投稿日を取得して myblog/posts/haskell-output.md を最新状態に更新する disable-model-invocation: true allowed-tools: Bash Read Edit Write
 
-myblogのHaskell記事まとめ (`posts/2026-05-15-haskell-articles.md`) を最新の状態に更新する。
+myblogのHaskell記事まとめ (`posts/haskell-output.md`) を最新の状態に更新する。
 
 ## 手順
 
@@ -20,7 +20,7 @@ done
 
 ### 2. 既存記事の日付を再利用し、新規記事のみQiita APIで取得する
 
-まず `posts/2026-05-15-haskell-articles.md` から既存のURL→日付マッピングを抽出する。
+まず `posts/haskell-output.md` から既存のURL→日付マッピングを抽出する。
 投稿日は変わらないので、既存記事はAPIを叩かずそのまま使う。
 
 ```bash
@@ -28,7 +28,7 @@ done
 python3 -c "
 import re
 existing = {}
-with open('/home/sigma/myblog/posts/2026-05-15-haskell-articles.md') as f:
+with open('/home/sigma/myblog/posts/haskell-output.md') as f:
     for line in f:
         m = re.match(r'- (\d{4}-\d{2}-\d{2}) \[.*?\]\((https://qiita\.com/[^)]+/items/([^)]+))\)', line)
         if m:
@@ -64,7 +64,7 @@ from urllib.request import urlopen
 
 # 既存ファイルからID→(date, url, title)を抽出
 existing = {}
-with open('/home/sigma/myblog/posts/2026-05-15-haskell-articles.md') as f:
+with open('/home/sigma/myblog/posts/haskell-output.md') as f:
     for line in f:
         m = re.match(r'- (\d{4}-\d{2}-\d{2}) \[(.*?)\]\((https://qiita\.com/[^)]+/items/([^)]+))\)', line)
         if m:
@@ -92,7 +92,7 @@ for id in IDS:
 
 ### 4. ファイルを更新する
 
-`/home/sigma/myblog/posts/2026-05-15-haskell-articles.md` をEditツールで書き換える。
+`/home/sigma/myblog/posts/haskell-output.md` をEditツールで書き換える。
 
 - frontmatterの `date:` を今日の日付 (YYYY-MM-DD) に変更する
 - 本文のリスト部分を新しい内容で置き換える
